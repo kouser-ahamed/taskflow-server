@@ -13,6 +13,7 @@
 ## ১. `AGENTS.md` — Section 5 (`Keep README.md Package Install Commands Updated`)
 
 ### কেন এই অংশটি যোগ করা হয়েছে?
+
 প্রজেক্টে কাজ করার সময় নতুন নতুন package (`zod`, `drizzle-orm`, `jsonwebtoken` ইত্যাদি) ইন্সটল করা হয়। সেগুলো শুধু `package.json`-এ থাকলে গাইড হিসেবে `README.md` পুরোনো হয়ে যায়। এই নিয়মের ফলে যেকোনো নতুন package যোগ হওয়ার সাথে সাথে `README.md`-এর `bun add` ও `bun add -d` কমান্ড আপডেট থাকবে, যাতে ভবিষ্যতে কেউ একদম শুরু থেকে প্রজেক্ট সেটআপ করলে ওই কমান্ডগুলো চালিয়েই সব package ইন্সটল করতে পারে।
 
 ### যোগ করা কোড/কনটেন্ট

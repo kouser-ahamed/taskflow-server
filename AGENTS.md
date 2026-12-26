@@ -9,6 +9,7 @@ This file defines mandatory rules for this project. Every AI agent or assistant 
 Before running any `git commit`, you **must** create a Markdown (`.md`) documentation file inside `doc/education/` named after that commit and include it in the same commit.
 
 ### File Location & Naming
+
 - **Folder:** `doc/education/`
 - **Filename:** Use the slugified commit message.  
   Example: If the commit message is `feat: add user authentication`, the filename must be:  

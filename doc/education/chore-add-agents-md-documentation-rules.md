@@ -13,11 +13,12 @@
 ## ১. `AGENTS.md` — Project Agent Rules
 
 ### কেন এই ফাইলটি তৈরি করা হয়েছে?
+
 প্রজেক্টে নতুন কোনো ফিচার বা পরিবর্তন commit করার সময় যেন স্বয়ংক্রিয়ভাবে `doc/education/` ফোল্ডারে শিক্ষামূলক নোট তৈরি হয় এবং প্রতিটি কোডের লাইন সহজ বাংলায় ব্যাখ্যা করা থাকে—সেই মানদণ্ড (standard) স্থায়ীভাবে সেট করার জন্য `AGENTS.md` তৈরি করা হয়েছে।
 
 ### সম্পূর্ণ কনটেন্ট
 
-````markdown
+```markdown
 # Project Agent Rules (`AGENTS.md`)
 
 This file defines mandatory rules for this project. Every AI agent or assistant must follow these rules when working on code and creating commits.
@@ -29,6 +30,7 @@ This file defines mandatory rules for this project. Every AI agent or assistant 
 Before running any `git commit`, you **must** create a Markdown (`.md`) documentation file inside `doc/education/` named after that commit and include it in the same commit.
 
 ### File Location & Naming
+
 - **Folder:** `doc/education/`
 - **Filename:** Use the slugified commit message.  
   Example: If the commit message is `feat: add user authentication`, the filename must be:  
@@ -72,7 +74,7 @@ Write the educational documentation in **clear, easy-to-understand Bengali** (ke
 - Stage the generated `doc/education/<commit-slug>.md` file with `git add` and include it in the same commit.
 - Ensure the commit message is clear and matches the title/slug of the `doc/education/` file.
 - Always use the project's configured git user (`Kouser Ahamed`) as the commit author.
-````
+```
 
 ### অংশ-ভিত্তিক ও লাইন-বাই-লাইন ব্যাখ্যা
 

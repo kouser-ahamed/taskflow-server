@@ -16,6 +16,7 @@
 ## ১. `src/config/env.ts` — Environment Variable Configuration
 
 ### কেন এই ফাইলটি আলাদা রাখা হয়েছে?
+
 পুরো প্রজেক্টে `process.env.PORT` বা অন্যান্য secret key বারবার সরাসরি ব্যবহার না করে একটি কেন্দ্রীয় (`centralized`) config ফাইল থেকে পড়লে কোড পরিষ্কার থাকে, default value সেট করা সহজ হয় এবং টাইপ-সেফটি (`number`, `string`) নিশ্চিত হয়।
 
 ### কোড ও লাইন-বাই-লাইন ব্যাখ্যা
@@ -24,7 +25,7 @@
 import "dotenv/config";
 
 export const env = {
-  PORT: Number(process.env.PORT ?? 9000),
+	PORT: Number(process.env.PORT ?? 9000),
 };
 ```
 
@@ -39,6 +40,7 @@ export const env = {
 ## ২. `src/app.ts` — Express Application ও Middlewares
 
 ### কেন `app.ts` আর `server.ts` আলাদা?
+
 `app.ts`-এ শুধু Express অ্যাপ, middleware ও route-গুলো রাখা হয়; আর `server.ts`-এ সার্ভার চালু (`app.listen`) করার কাজ থাকে। এর ফলে ভবিষ্যতে testing (যেমন Supertest) বা serverless deployment-এ `app` আলাদাভাবে ইম্পোর্ট করে ব্যবহার করা যায় সার্ভার port-এ লিসেন না করিয়েই।
 
 ### কোড ও লাইন-বাই-লাইন ব্যাখ্যা
@@ -51,8 +53,8 @@ import express, { type Request, type Response } from "express";
 export const app = express();
 
 const corsOptions = {
-  origin: ["http://localhost:3000"],
-  optionsSuccessStatus: 200,
+	origin: ["http://localhost:3000"],
+	optionsSuccessStatus: 200,
 };
 
 app.use(cors(corsOptions));
@@ -61,11 +63,11 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get("/", (_req: Request, res: Response) => {
-  res.status(200).json({
-    success: true,
-    message: "This is root route",
-    author: "Kouser Ahamed",
-  });
+	res.status(200).json({
+		success: true,
+		message: "This is root route",
+		author: "Kouser Ahamed",
+	});
 });
 ```
 
@@ -91,6 +93,7 @@ app.get("/", (_req: Request, res: Response) => {
 ## ৩. `src/server.ts` — Server Entry Point
 
 ### কেন এই ফাইলটি প্রয়োজন?
+
 `package.json`-এর `"dev": "tsx watch src/server.ts"` স্ক্রিপ্টটি এই ফাইল থেকেই প্রজেক্ট চালু করে। এটি অ্যাপ (`app`) ও কনফিগ (`env`) একত্র করে সার্ভার স্টার্ট করে এবং startup error হ্যান্ডেল করে।
 
 ### কোড ও লাইন-বাই-লাইন ব্যাখ্যা
@@ -100,14 +103,14 @@ import { app } from "./app";
 import { env } from "./config/env";
 
 const startServer = () => {
-  try {
-    app.listen(env.PORT, () => {
-      console.log(`Server is running on http://localhost:${env.PORT}`);
-    });
-  } catch (error) {
-    console.error("Failed to start server:", error);
-    process.exit(1);
-  }
+	try {
+		app.listen(env.PORT, () => {
+			console.log(`Server is running on http://localhost:${env.PORT}`);
+		});
+	} catch (error) {
+		console.error("Failed to start server:", error);
+		process.exit(1);
+	}
 };
 
 startServer();
@@ -128,6 +131,7 @@ startServer();
 ## ৪. `.gitignore` — Git Ignore Rules
 
 ### কেন `.gitignore` আপডেট করা হয়েছে?
+
 প্রজেক্ট বড় হওয়ার সাথে সাথে অনেক ফাইল ও ফোল্ডার তৈরি হয় যেগুলো মেশিন-নির্ভর, আবার জেনারেট করা যায়, অথবা সংবেদনশীল (যেমন `.env`)। এগুলো Git-এ পুশ করলে রিপোজিটরি ভারী ও অনিরাপদ হয়ে যায়।
 
 ### বিভাগ-ভিত্তিক ব্যাখ্যা
