@@ -11,10 +11,10 @@ Before running any `git commit`, you **must** create a Markdown (`.md`) document
 ### File Location & Naming
 
 - **Folder:** `doc/education/`
-- **Filename:** Use the slugified commit message.  
-  Example: If the commit message is `feat: add user authentication`, the filename must be:  
-  `doc/education/feat-add-user-authentication.md`
-- **Reference Format:** See [`doc/education/feat-setup-express-app-server-env-and-gitignore.md`](doc/education/feat-setup-express-app-server-env-and-gitignore.md)
+- **Filename:** Prefix with a zero-padded sequential serial number (`01-`, `02-`, `03-`, ...) followed by the slugified commit message. Check existing files in `doc/education/` and use the next serial number in order.  
+  Example: If the last file is `05-...` and the commit message is `feat: add user authentication`, the filename must be:  
+  `doc/education/06-feat-add-user-authentication.md`
+- **Reference Format:** See [`doc/education/01-feat-setup-express-app-server-env-and-gitignore.md`](doc/education/01-feat-setup-express-app-server-env-and-gitignore.md)
 
 ---
 
