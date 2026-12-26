@@ -52,3 +52,12 @@ Write the educational documentation in **clear, easy-to-understand Bengali** (ke
 - Stage the generated `doc/education/<commit-slug>.md` file with `git add` and include it in the same commit.
 - Ensure the commit message is clear and matches the title/slug of the `doc/education/` file.
 - Always use the project's configured git user (`Kouser Ahamed`) as the commit author.
+
+---
+
+## 5. Keep `README.md` Package Install Commands Updated
+
+- Whenever any new package is installed or removed (in `package.json`), immediately update [`README.md`](README.md) with the corresponding install command:
+  - Add runtime dependencies (`dependencies`) to the `bun add ...` command under **Step ২ (Main Dependencies Install করা)**.
+  - Add development dependencies (`devDependencies`) to the `bun add -d ...` command under **Step ৩ (TypeScript এবং Dev Dependencies Install করা)**.
+- Keep the commands accurate so anyone setting up the project from scratch can copy and run them to install all required packages.
