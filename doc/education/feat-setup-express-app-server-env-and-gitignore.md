@@ -22,11 +22,11 @@
 ### কোড ও লাইন-বাই-লাইন ব্যাখ্যা
 
 ```ts
-import "dotenv/config";
+import "dotenv/config"
 
 export const env = {
 	PORT: Number(process.env.PORT ?? 9000),
-};
+}
 ```
 
 - **Line 1 (`import "dotenv/config";`)**: `dotenv` প্যাকেজটি স্বয়ংক্রিয়ভাবে প্রজেক্টের root ডিরেক্টরির `.env` ফাইল পড়ে তার ভেতরের key-value গুলো Node.js-এর `process.env` অবজেক্টে লোড করে দেয়। ফাইলটির একদম শুরুতেই এটি ইম্পোর্ট করা হয়েছে যাতে নিচের লাইনে `process.env.PORT` ব্যবহারের আগেই `.env` লোড হয়ে যায়।
@@ -46,29 +46,29 @@ export const env = {
 ### কোড ও লাইন-বাই-লাইন ব্যাখ্যা
 
 ```ts
-import cookieParser from "cookie-parser";
-import cors from "cors";
-import express, { type Request, type Response } from "express";
+import cookieParser from "cookie-parser"
+import cors from "cors"
+import express, { type Request, type Response } from "express"
 
-export const app = express();
+export const app = express()
 
 const corsOptions = {
 	origin: ["http://localhost:3000"],
 	optionsSuccessStatus: 200,
-};
+}
 
-app.use(cors(corsOptions));
-app.use(cookieParser());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(cors(corsOptions))
+app.use(cookieParser())
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
 
 app.get("/", (_req: Request, res: Response) => {
 	res.status(200).json({
 		success: true,
 		message: "This is root route",
 		author: "Kouser Ahamed",
-	});
-});
+	})
+})
 ```
 
 - **Line 1 (`import cookieParser from "cookie-parser";`)**: ক্লায়েন্ট থেকে আসা HTTP request-এর `Cookie` header পার্স করে সহজে `req.cookies` অবজেক্ট হিসেবে পাওয়ার জন্য `cookie-parser` middleware ইম্পোর্ট করা হয়েছে।
@@ -99,21 +99,21 @@ app.get("/", (_req: Request, res: Response) => {
 ### কোড ও লাইন-বাই-লাইন ব্যাখ্যা
 
 ```ts
-import { app } from "./app";
-import { env } from "./config/env";
+import { app } from "./app"
+import { env } from "./config/env"
 
 const startServer = () => {
 	try {
 		app.listen(env.PORT, () => {
-			console.log(`Server is running on http://localhost:${env.PORT}`);
-		});
+			console.log(`Server is running on http://localhost:${env.PORT}`)
+		})
 	} catch (error) {
-		console.error("Failed to start server:", error);
-		process.exit(1);
+		console.error("Failed to start server:", error)
+		process.exit(1)
 	}
-};
+}
 
-startServer();
+startServer()
 ```
 
 - **Line 1 (`import { app } from "./app";`)**: `src/app.ts` থেকে এক্সপোর্ট করা Express `app` ইনস্ট্যান্সটি ইম্পোর্ট করা হয়েছে।

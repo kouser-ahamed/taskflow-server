@@ -112,7 +112,9 @@ VS Code-এ `package.json` খুলে `"scripts"` অংশে নিচের
 "scripts": {
   "dev": "tsx watch src/server.ts",
   "check": "biome check .",
-  "check:write": "biome check --write ."
+  "check:write": "biome check --write .",
+  "lint": "biome lint",
+  "format": "biome format --write"
 }
 ```
 
