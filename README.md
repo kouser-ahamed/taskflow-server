@@ -113,6 +113,9 @@ VS Code-এ `package.json` খুলে `"scripts"` অংশে নিচের
 ```json
 "scripts": {
   "dev": "tsx watch src/server.ts",
+  "db:generate": "drizzle-kit generate",
+  "db:migrate": "drizzle-kit migrate",
+  "db:push": "drizzle-kit push",
   "check": "biome check .",
   "check:write": "biome check --write .",
   "lint": "biome lint",
