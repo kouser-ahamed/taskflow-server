@@ -116,6 +116,7 @@ VS Code-এ `package.json` খুলে `"scripts"` অংশে নিচের
   "db:generate": "drizzle-kit generate",
   "db:migrate": "drizzle-kit migrate",
   "db:push": "drizzle-kit push",
+  "db:studio": "drizzle-kit studio",
   "check": "biome check .",
   "check:write": "biome check --write .",
   "lint": "biome lint",
