@@ -32,7 +32,8 @@ source ~/.bashrc
 ## ২. Main Dependencies Install করা (Latest)
 
 ```bash
-bun add express cors cookie-parser dotenv
+bun add express cors cookie-parser dotenv pg
+bun add -E drizzle-orm@rc
 ```
 
 ---
@@ -40,7 +41,8 @@ bun add express cors cookie-parser dotenv
 ## ৩. TypeScript এবং Dev Dependencies Install করা (Latest)
 
 ```bash
-bun add -d typescript tsx @types/node @types/express @types/cors @types/cookie-parser
+bun add -d typescript tsx @types/node @types/express @types/cors @types/cookie-parser @biomejs/biome @types/pg
+bun add -d -E drizzle-kit@rc
 ```
 
 ---
@@ -75,6 +77,14 @@ EOF
 
 ---
 
+## Biome Initialize করা (`biome.json` তৈরি)
+
+```bash
+bunx biome init
+```
+
+---
+
 ## ৫. `.env`, `.env.example` এবং `.gitignore` তৈরি করা
 
 ```bash
@@ -92,17 +102,25 @@ mkdir src
 code .
 ```
 
-*(যদি আগে থেকেই VS Code-এর terminal-এ থাকো, তাহলে `code .` দেওয়ার দরকার নেই।)*
+_(যদি আগে থেকেই VS Code-এর terminal-এ থাকো, তাহলে `code .` দেওয়ার দরকার নেই।)_
 
 ---
 
-## ৭. `package.json`-এ `dev` Script যোগ করা
+## ৭. `package.json`-এ `scripts` যোগ করা
 
-VS Code-এ `package.json` খুলে `"scripts"` অংশে `"dev"` script যোগ করো:
+VS Code-এ `package.json` খুলে `"scripts"` অংশে নিচের script-গুলো যোগ করো:
 
 ```json
 "scripts": {
-  "dev": "tsx watch src/server.ts"
+  "dev": "tsx watch src/server.ts",
+  "db:generate": "drizzle-kit generate",
+  "db:migrate": "drizzle-kit migrate",
+  "db:push": "drizzle-kit push",
+  "db:studio": "drizzle-kit studio",
+  "check": "biome check .",
+  "check:write": "biome check --write .",
+  "lint": "biome lint",
+  "format": "biome format --write"
 }
 ```
 
@@ -116,4 +134,11 @@ VS Code-এ `package.json` খুলে `"scripts"` অংশে `"dev"` script 
 bun run dev
 ```
 
-*(যদি `bun`-এর বদলে `npm` ব্যবহার করতে চাও, তবে `bun add` এর জায়গায় `npm install`, `bun add -d` এর জায়গায় `npm install -D`, এবং `bun run dev` এর জায়গায় `npm run dev` লিখবে।)*
+কোড format ও lint check/fix করতে চালাও:
+
+```bash
+bun run check
+bun run check:write
+```
+
+_(যদি `bun`-এর বদলে `npm` ব্যবহার করতে চাও, তবে `bun add` এর জায়গায় `npm install`, `bun add -d` এর জায়গায় `npm install -D`, এবং `bun run dev` এর জায়গায় `npm run dev` লিখবে।)_
