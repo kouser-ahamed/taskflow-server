@@ -34,7 +34,12 @@ Do not list files randomly. Always order files in **dependency order** (from fou
 
 ## 3. File & Code Explanation Format
 
-Write the educational documentation in **clear, easy-to-understand Bengali** (keeping technical terms in English) so that **both the file's purpose and every part of its code** are thoroughly explained:
+Write the educational documentation in **two complete sections inside the same file — English Version first, followed by the Bengali Version** (keeping technical terms in English). Both versions must be equally thorough and accurate so **both the file's purpose and every part of its code** are explained:
+
+1. **Part 1 — English Version** (first in the file)
+2. **Part 2 — Bengali Version (`বাংলা ভার্সন`)** (immediately after the English version, separated by `---`)
+
+Each language version must include:
 
 1. **Commit Title & Summary:** A concise list of what was added or updated in this commit.
 2. **Separate Section for Each File (File + Code Explanation):**
