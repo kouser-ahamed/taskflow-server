@@ -32,7 +32,8 @@ source ~/.bashrc
 ## ২. Main Dependencies Install করা (Latest)
 
 ```bash
-bun add express cors cookie-parser dotenv
+bun add express cors cookie-parser dotenv pg
+bun add -E drizzle-orm@rc
 ```
 
 ---
@@ -40,7 +41,8 @@ bun add express cors cookie-parser dotenv
 ## ৩. TypeScript এবং Dev Dependencies Install করা (Latest)
 
 ```bash
-bun add -d typescript tsx @types/node @types/express @types/cors @types/cookie-parser @biomejs/biome
+bun add -d typescript tsx @types/node @types/express @types/cors @types/cookie-parser @biomejs/biome @types/pg
+bun add -d -E drizzle-kit@rc
 ```
 
 ---
