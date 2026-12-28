@@ -1,6 +1,7 @@
 import cookieParser from "cookie-parser"
 import cors from "cors"
 import express, { type Request, type Response } from "express"
+import { userRoutes } from "./modules/user/user.routes"
 
 export const app = express()
 
@@ -21,3 +22,5 @@ app.get("/", (_req: Request, res: Response) => {
 		author: "Kouser Ahamed",
 	})
 })
+
+app.use("/api/users", userRoutes)

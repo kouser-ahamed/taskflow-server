@@ -1,6 +1,6 @@
 import { integer, pgTable, varchar } from "drizzle-orm/pg-core"
 
-export const userTable = pgTable("users", {
+export const usersTable = pgTable("users", {
 	id: integer().primaryKey().generatedAlwaysAsIdentity(),
 	name: varchar({ length: 256 }).notNull(),
 	age: integer().notNull(),
@@ -8,5 +8,5 @@ export const userTable = pgTable("users", {
 	phone: varchar({ length: 15 }).unique(),
 })
 
-export type User = typeof userTable.$inferSelect
-export type NewUser = typeof userTable.$inferInsert
+export type User = typeof usersTable.$inferSelect
+export type NewUser = typeof usersTable.$inferInsert
