@@ -1,5 +1,6 @@
 import type { NewUser } from "../../db/schema/users"
 import * as UserRepository from "./user.repository"
+import type { CreateUserInputType } from "./user.validation"
 
 export const getAllUsers = async () => {
 	return UserRepository.findAll()
@@ -13,7 +14,7 @@ export const getUserByEmail = async (email: string) => {
 	return UserRepository.findByEmail(email)
 }
 
-export const createUser = async (payload: NewUser) => {
+export const createUser = async (payload: CreateUserInputType) => {
 	const existingUser = await UserRepository.findByEmail(payload.email)
 	if (existingUser) {
 		return { ok: false as const, error: "User with this email already exists" }
