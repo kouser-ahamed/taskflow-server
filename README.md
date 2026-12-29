@@ -32,7 +32,7 @@ source ~/.bashrc
 ## ২. Main Dependencies Install করা (Latest)
 
 ```bash
-bun add express cors cookie-parser dotenv pg
+bun add express cors cookie-parser dotenv pg zod
 bun add -E drizzle-orm@rc
 ```
 
