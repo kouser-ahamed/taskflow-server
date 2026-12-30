@@ -113,6 +113,7 @@ VS Code-এ `package.json` খুলে `"scripts"` অংশে নিচের
 ```json
 "scripts": {
   "dev": "tsx watch src/server.ts",
+  "typecheck": "tsc --noEmit",
   "db:generate": "drizzle-kit generate",
   "db:migrate": "drizzle-kit migrate",
   "db:push": "drizzle-kit push",
