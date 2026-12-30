@@ -31,9 +31,13 @@ export const todosTable = pgTable("todos", {
 	status: todoStatusEnum().default("pending").notNull(),
 	priority: todoPriorityEnum().default("medium").notNull(),
 	isDone: boolean("is_done").default(false).notNull(),
-	completed: boolean().default(false).notNull(),
-	createdAt: timestamp("created_at").defaultNow().notNull(),
-	updatedAt: timestamp("updated_at").defaultNow().notNull(),
+	dueDate: timestamp("due_date", { withTimezone: true }),
+	createdAt: timestamp("created_at", { withTimezone: true })
+		.defaultNow()
+		.notNull(),
+	updatedAt: timestamp("updated_at", { withTimezone: true })
+		.defaultNow()
+		.notNull(),
 })
 
 export type Todo = typeof todosTable.$inferSelect
