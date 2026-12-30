@@ -1,5 +1,5 @@
 import { Router } from "express"
-import { validateRequest } from "../../middlewares/validateRequest"
+import { validateRequest } from "@/middlewares/validateRequest"
 import * as userController from "./user.controller"
 import { CreateUserSchema, UpdateUserSchema } from "./user.validation"
 
