@@ -1,0 +1,40 @@
+import {
+	boolean,
+	integer,
+	pgEnum,
+	pgTable,
+	text,
+	timestamp,
+	varchar,
+} from "drizzle-orm/pg-core"
+import { usersTable } from "@/db/schema/users"
+
+export const todoStatusEnum = pgEnum("todo_status", [
+	"pending",
+	"in_progress",
+	"completed",
+])
+
+export const todoPriorityEnum = pgEnum("todo_priority", [
+	"low",
+	"medium",
+	"high",
+])
+
+export const todosTable = pgTable("todos", {
+	id: integer().primaryKey().generatedAlwaysAsIdentity(),
+	userId: integer("user_id")
+		.notNull()
+		.references(() => usersTable.id, { onDelete: "cascade" }),
+	title: varchar({ length: 256 }).notNull(),
+	description: text(),
+	status: todoStatusEnum().default("pending").notNull(),
+	priority: todoPriorityEnum().default("medium").notNull(),
+	isDone: boolean("is_done").default(false).notNull(),
+	completed: boolean().default(false).notNull(),
+	createdAt: timestamp("created_at").defaultNow().notNull(),
+	updatedAt: timestamp("updated_at").defaultNow().notNull(),
+})
+
+export type Todo = typeof todosTable.$inferSelect
+export type NewTodo = typeof todosTable.$inferInsert
